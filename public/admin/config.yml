@@ -1,0 +1,58 @@
+backend:
+  name: github
+  repo: jwo0o0/jwo0o0.github.io
+  branch: main
+
+# 이미지는 글 파일 옆에 저장
+media_folder: ""
+public_folder: ""
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+          height: 2048
+
+collections:
+  - name: posts
+    label: 글
+    folder: src/content/posts
+    create: true
+    path: "{{slug}}/index"
+    slug: "{{fields.url_name}}"
+    media_folder: ""
+    public_folder: ""
+    fields:
+      - { name: title, label: 제목, widget: string }
+      - name: url_name
+        label: 주소(영문)
+        widget: string
+        pattern:
+          ["^[a-z0-9]+(-[a-z0-9]+)*$", "영문 소문자, 숫자, -만 사용하세요"]
+      - { name: description, label: 요약, widget: string }
+      - {
+          name: pubDatetime,
+          label: 작성일,
+          widget: datetime,
+          format: "YYYY-MM-DDTHH:mm:ssZ",
+        }
+      - { name: tags, label: 태그, widget: list, default: ["others"] }
+      - {
+          name: draft,
+          label: 임시저장,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
+      - {
+          name: featured,
+          label: 추천 글,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
+      - { name: body, label: 본문, widget: markdown }
